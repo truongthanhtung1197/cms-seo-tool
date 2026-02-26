@@ -1,0 +1,12 @@
+yarn run v1.22.22
+$ jest
+No tests found, exiting with code 1
+Run with `--passWithNoTests` to exit with code 0
+In /Users/truongthanhtung/Documents/PROJECTS/69VN/SALE/sale-server/src
+  263 files checked.
+  testMatch:  - 0 matches
+  testPathIgnorePatterns: /node_modules/ - 263 matches
+  testRegex: .*\.spec\.ts$ - 0 matches
+Pattern:  - 0 matches
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.

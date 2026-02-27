@@ -1,4 +1,4 @@
-import { InjectQueue } from '@nestjs/bull';
+import { InjectQueue } from '@nestjs/bullmq';
 import {
   BadRequestException,
   ForbiddenException,
@@ -6,7 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
-import { Queue } from 'bull';
+import { Queue } from 'bullmq';
 import * as ExcelJS from 'exceljs';
 import { omit } from 'lodash';
 import { Complimentary } from 'src/complimentary/entities/complimentary.entity';
@@ -202,7 +202,6 @@ export class ServiceService extends AbstractTransactionService {
             attempts: 2,
             backoff: 5000,
             removeOnComplete: true,
-            timeout: 30000,
           },
         );
       }

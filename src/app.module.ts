@@ -30,6 +30,13 @@ import { UserReviewModule } from './user-review/user-review.module';
 import { UserModule } from './user/user.module';
 import { WalletModule } from './wallet/wallet.module';
 import { SeoWorkerModule } from './seo-worker/seo-worker.module';
+import { ToolModule } from './tool/tool.module';
+import { ToolPricingModule } from './tool-pricing/tool-pricing.module';
+import { ProxyModule } from './proxy/proxy.module';
+import { WorkerModule } from './worker/worker.module';
+import { SeoCampaignModule } from './seo-campaign/seo-campaign.module';
+import { SeoSessionModule } from './seo-session/seo-session.module';
+import { SeoQueueModule } from './seo-queue/seo-queue.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -67,6 +74,13 @@ import { SeoWorkerModule } from './seo-worker/seo-worker.module';
     BackupModule,
     WalletModule,
     SeoWorkerModule,
+    ToolModule,
+    ToolPricingModule,
+    ProxyModule,
+    WorkerModule,
+    SeoCampaignModule,
+    SeoSessionModule,
+    SeoQueueModule,
   ],
   controllers: [],
   providers: [TelegramService],

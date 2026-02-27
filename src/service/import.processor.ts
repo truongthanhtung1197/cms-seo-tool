@@ -1,24 +1,30 @@
-import { Process, Processor } from '@nestjs/bull';
-import { Job } from 'bull';
+import { Processor, WorkerHost } from '@nestjs/bullmq';
+import { Logger } from '@nestjs/common';
+import { Job } from 'bullmq';
 import { CreateServiceDto } from 'src/service/dto/create-service.dto';
 import { ServiceService } from 'src/service/service.service';
 
 @Processor('import-queue')
-export class ImportServiceProcessor {
-  constructor(private readonly serviceService: ServiceService) {}
+export class ImportServiceProcessor extends WorkerHost {
+  private readonly logger = new Logger(ImportServiceProcessor.name);
 
-  @Process('import-services-job')
-  async handleImport(
+  constructor(private readonly serviceService: ServiceService) {
+    super();
+  }
+
+  async process(
     job: Job<{
       services: CreateServiceDto[];
       userId: number;
     }>,
   ) {
-    console.log('start Process import job ---->:');
+    this.logger.log('start Process import job ---->:');
     const { services, userId } = job.data;
 
     await this.serviceService.importService(services, userId);
 
-    console.log(`✅ Imported ${services.length} services for user ${userId}`);
+    this.logger.log(
+      `Imported ${services.length} services for user ${userId}`,
+    );
   }
 }

@@ -1,12 +1,12 @@
 import { createBullBoard } from '@bull-board/api';
-import { BullAdapter } from '@bull-board/api/bullAdapter';
+import { BullMQAdapter } from '@bull-board/api/bullMQAdapter';
 import { ExpressAdapter } from '@bull-board/express';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { Queue } from 'bull';
+import { Queue as BullMQQueue } from 'bullmq';
 
 import { urlencoded } from 'express';
 import ms from 'ms';
@@ -78,19 +78,21 @@ async function bootstrap() {
   app.useStaticAssets(join(__dirname, '..', 'public/images'), {
     prefix: '/images',
   });
-  // const reflector = app.get(Reflector);
-  // app.useGlobalGuards(new JwtAuthGuard(reflector));
   const configService = app.get(ConfigService);
   const port = configService.get<number>('PORT') ?? 4002;
   app.getHttpServer().setTimeout(ms('2.5 hrs'));
 
-  // 👉 Bắt đầu tích hợp bull-board
-  const importQueue = app.get<Queue>('BullQueue_import-queue'); // tên tự sinh
+  // Bull Board integration (BullMQ)
+  const importQueue = app.get<BullMQQueue>('BullQueue_import-queue');
+  const seoQueue = app.get<BullMQQueue>('SEO_QUEUE');
   const serverAdapter = new ExpressAdapter();
   serverAdapter.setBasePath('/api/v1/admin/queues');
 
   createBullBoard({
-    queues: [new BullAdapter(importQueue)],
+    queues: [
+      new BullMQAdapter(importQueue),
+      new BullMQAdapter(seoQueue),
+    ],
     serverAdapter,
   });
   app.use('/api/v1/admin/queues', serverAdapter.getRouter());

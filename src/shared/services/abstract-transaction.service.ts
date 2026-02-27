@@ -1,5 +1,5 @@
 import { DataSource, EntityManager, QueryRunner } from 'typeorm';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export abstract class AbstractTransactionService {
@@ -18,7 +18,7 @@ export abstract class AbstractTransactionService {
       return result;
     } catch (error) {
       await queryRunner.rollbackTransaction();
-      throw new BadRequestException(error?.message);
+      throw error;
     } finally {
       await queryRunner.release();
     }

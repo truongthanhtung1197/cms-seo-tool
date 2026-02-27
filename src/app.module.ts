@@ -29,6 +29,7 @@ import { UserDomainModule } from './user-domain/user-domain.module';
 import { UserReviewModule } from './user-review/user-review.module';
 import { UserModule } from './user/user.module';
 import { WalletModule } from './wallet/wallet.module';
+import { SeoWorkerModule } from './seo-worker/seo-worker.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -65,6 +66,7 @@ import { WalletModule } from './wallet/wallet.module';
     DomainOrderModule,
     BackupModule,
     WalletModule,
+    SeoWorkerModule,
   ],
   controllers: [],
   providers: [TelegramService],

@@ -1,5 +1,6 @@
 import { Module, forwardRef } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from 'src/auth/auth.module';
 import { Tool } from 'src/tool/entities/tool.entity';
 import { ToolPricing } from 'src/tool-pricing/entities/tool-pricing.entity';
 import { SeoSession } from 'src/seo-session/entities/seo-session.entity';
@@ -26,6 +27,7 @@ import { SeoCampaignService } from './seo-campaign.service';
     SeoSessionModule,
     forwardRef(() => SeoQueueModule),
     ProxyModule,
+    AuthModule,
   ],
   controllers: [SeoCampaignController],
   providers: [SeoCampaignService, SeoCampaignReconcileCron],

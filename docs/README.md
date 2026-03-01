@@ -31,6 +31,16 @@ Review **[code-standards.md](./code-standards.md)** and **[codebase-summary.md](
 - Testing standards and examples
 - 26 modules with key entities and services
 
+### For Frontend Developers
+Read **[frontend-integration.md](./frontend-integration.md)** for:
+- Backend API authentication (JWT Bearer)
+- Complete API reference (routes, request/response formats)
+- TypeScript type definitions (all entities and enums)
+- Page structure and route map (11 pages)
+- Cost calculation and business logic
+- TanStack Query patterns and key conventions
+- Error handling and polling strategies
+
 ### For DevOps / SRE
 Check **[implementation-guide.md](./implementation-guide.md)** for:
 - Quick start (5 steps for API, 4 for worker)
@@ -66,7 +76,7 @@ Reference **[project-overview-pdr.md](./project-overview-pdr.md)** and **[implem
 ## Project Structure at a Glance
 
 ```
-cms-seo-tool/
+cms-seo-tool/                         # Backend (NestJS API + Workers)
 ├── src/                              # API Server
 │   ├── seo-campaign/                # Campaign management
 │   ├── seo-session/                 # Session tracking
@@ -93,7 +103,20 @@ cms-seo-tool/
     ├── code-standards.md            # Coding guidelines
     ├── codebase-summary.md          # Module inventory
     ├── implementation-guide.md      # Setup & deployment
+    ├── frontend-integration.md      # Frontend integration spec
     └── SEO_Traffic_Simulation_PRD.md (original PRD)
+
+seo-traffic-cms/                      # Frontend (Next.js 15)
+├── src/
+│   ├── app/                         # Next.js App Router
+│   │   ├── (auth)/                  # Login & Register pages
+│   │   ├── (dashboard)/             # Dashboard, Campaigns, Wallet
+│   │   └── (admin)/                 # Admin section (tools, proxies, workers, wallets, users)
+│   ├── components/                  # Reusable UI components
+│   ├── lib/                         # Utilities (API client, auth, validation)
+│   └── providers/                   # Context & TanStack Query setup
+├── README.md                        # Frontend setup guide
+└── package.json                     # Next.js, shadcn/ui, TanStack Query v5, React Hook Form, Zod
 ```
 
 ---
@@ -359,23 +382,36 @@ Common issues and solutions documented in **[implementation-guide.md](./implemen
 | Version | Date | Status | Key Changes |
 |---------|------|--------|------------|
 | 1.0 | 2026-02-20 | Planning | Initial MVP design |
-| 2.0 | 2026-02-27 | Production | MVP implemented, full documentation |
+| 2.0 | 2026-02-27 | Production | Backend MVP implemented, full documentation |
+| 2.1 | 2026-03-01 | Production | Frontend MVP (Next.js 15) complete, integrated with backend |
 
 ---
 
 ## Roadmap
 
-### Phase 1: MVP ✅ COMPLETE
+### Phase 1: Backend MVP ✅ COMPLETE (2026-02-27)
 - Campaign CRUD, pricing, wallet
 - BullMQ queue, worker microservice
 - 3 traffic flows, anti-detection
 - Monitoring & reconciliation
+
+### Phase 1.5: Frontend MVP ✅ COMPLETE (2026-03-01)
+- Next.js 15 App Router with TypeScript
+- Authentication (login, register, JWT)
+- Dashboard with wallet balance & active campaigns
+- Campaign management (create, list, detail, pause/resume/cancel)
+- Wallet page with transactions & withdrawal requests
+- Admin section (campaigns, tools, pricing, proxies, workers, wallets, users)
+- Real-time polling for active campaigns
+- Dark mode support, responsive design, error boundaries
 
 ### Phase 2: Enhancement (Planned)
 - Batch campaign creation
 - Campaign templates
 - Advanced analytics dashboard
 - Custom traffic flow configuration
+- Email notifications
+- Webhook callbacks
 
 ### Phase 3: Scale (Future)
 - Multi-region workers
@@ -413,8 +449,8 @@ For questions about:
 
 ## Last Updated
 
-**Date:** 2026-02-27 13:24 UTC
+**Date:** 2026-03-01 13:24 UTC
 **By:** docs-manager agent
-**Status:** ✅ Complete and verified against codebase
+**Status:** ✅ Complete and verified (Backend + Frontend MVP)
 
-All documentation aligns with the implemented MVP SEO Traffic Simulation system.
+All documentation aligns with the implemented MVP SEO Traffic Simulation system (Backend NestJS + Frontend Next.js 15).

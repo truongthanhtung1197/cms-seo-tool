@@ -25,6 +25,8 @@ export class SeoQueueService {
           host: proxy.host,
           port: proxy.port,
           protocol: proxy.protocol,
+          username: proxy.username || undefined,
+          password: proxy.password || undefined,
         }
       : undefined;
 

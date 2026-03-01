@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import Redis from 'ioredis';
+import { AuthModule } from 'src/auth/auth.module';
 import { Worker } from './entities/worker.entity';
 import { WorkerController } from './worker.controller';
 import { WorkerHealthCron } from './worker-health.cron';
@@ -17,7 +18,7 @@ const redisProvider = {
 };
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Worker])],
+  imports: [TypeOrmModule.forFeature([Worker]), AuthModule],
   controllers: [WorkerController],
   providers: [redisProvider, WorkerService, WorkerHealthCron],
   exports: [WorkerService],

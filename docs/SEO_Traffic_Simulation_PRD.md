@@ -378,9 +378,10 @@ Graceful Shutdown:
 
 - NestJS microservice, chỉ chạy BullMQ consumer + Puppeteer
 - Cấu hình qua environment variables:
-  - `REDIS_URL`: Redis connection string (qua VPN)
+  - `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`: Redis connection (qua VPN)
   - `WORKER_ID`: Unique worker identifier
   - `WORKER_CONCURRENCY`: Số threads (3-5, tuỳ VPS)
+- Proxy credentials (username/password) được gửi kèm job data từ API Server, không cần cấu hình trên worker
 - Worker **không kết nối MySQL**, chỉ dùng Redis
 - Log hoạt động local (PM2 logs)
 - Auto-reconnect BullMQ built-in nếu mất kết nối Redis
@@ -438,7 +439,8 @@ DB được thiết kế theo mô hình: **Shared infrastructure + Tool-specific
 - status (online/offline/busy)
 - max_threads, current_threads, last_heartbeat
 - created_at, updated_at
-- Bảo mật qua WireGuard VPN + Redis password (không cần api_token)
+- Bảo mật qua WireGuard VPN + Redis password
+- Proxy credentials gửi kèm job data (bảo mật bởi VPN + Redis password)
 
 ### 7.3. Tool-specific Tables (SEO Traffic)
 

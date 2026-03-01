@@ -58,15 +58,15 @@ export class WorkerProcessorService implements OnModuleInit, OnModuleDestroy {
     const startTime = new Date();
     const fingerprint = generateFingerprint(data.deviceType);
 
-    // Build proxy config — credentials come from env, not job data
+    // Build proxy config from job data (credentials included per-proxy)
     let proxyConfig: ProxyConfig | undefined;
     if (data.proxy) {
       proxyConfig = {
         protocol: data.proxy.protocol,
         host: data.proxy.host,
         port: data.proxy.port,
-        username: process.env.PROXY_USERNAME || undefined,
-        password: process.env.PROXY_PASSWORD || undefined,
+        username: data.proxy.username,
+        password: data.proxy.password,
       };
     }
 
